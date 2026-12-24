@@ -1,0 +1,42 @@
++   0.29 s  Local external checker: con-ron --jobs=2 --verified
++   0.47 s  WARNING: Sandbox disabled, this run is not trustworthy.
++   4.15 s  Resolving dependencies
++   4.15 s  Building Challenge
++  15.67 s  ⚠ [5644/5646] Replayed Challenge
++  15.67 s  warning: Challenge.lean:761:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:764:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:767:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:770:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:773:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:776:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:779:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:782:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:785:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:788:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:791:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:794:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:797:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:800:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:803:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:806:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:809:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:812:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:815:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:818:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:821:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:824:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:827:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:830:8: declaration uses `sorry`
++  15.67 s  warning: Challenge.lean:833:8: declaration uses `sorry`
++  15.78 s  Build completed successfully (5646 jobs).
++ 101.16 s  Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MottWinding.timed_law, MottWinding.timed_wq, MottWinding.timed_cancellation, MottWinding.giant_cancellation, MottWinding.path_law, MottWinding.ordered_wq, MottWinding.model, MottWinding.finite, MottWinding.wq, MottWinding.uniform, MottWinding.w3, MottWinding.fixed_parameters, MottWinding.exact_event, MottWinding.integrals, MottWinding.uniform_integrals, MottWinding.ordered_time, MottWinding.physical_limits, MottWinding.full_support, MottWinding.macro_moment, MottWinding.macro_pair, MottWinding.macro_winding, MottWinding.macro_cancellation, MottWinding.tagged_winding, MottWinding.fixed_tags, MottWinding.joint_winding, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
++ 101.16 s  Building Solution
++ 113.68 s  Build completed successfully (7748 jobs).
++ 338.88 s  Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MottWinding.timed_law, MottWinding.timed_wq, MottWinding.timed_cancellation, MottWinding.giant_cancellation, MottWinding.path_law, MottWinding.ordered_wq, MottWinding.model, MottWinding.finite, MottWinding.wq, MottWinding.uniform, MottWinding.w3, MottWinding.fixed_parameters, MottWinding.exact_event, MottWinding.integrals, MottWinding.uniform_integrals, MottWinding.ordered_time, MottWinding.physical_limits, MottWinding.full_support, MottWinding.macro_moment, MottWinding.macro_pair, MottWinding.macro_winding, MottWinding.macro_cancellation, MottWinding.tagged_winding, MottWinding.fixed_tags, MottWinding.joint_winding, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
++ 338.88 s  Running con-ron kernel on solution
++ 341.60 s  con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
++ 426.13 s  con-ron: accepted 56016 declarations (--verified)
++ 426.58 s  con-ron kernel accepts the solution
++ 426.58 s  Running Lean default kernel on solution
++ 559.99 s  Lean default kernel accepts the solution
++ 559.99 s  Your solution is okay!

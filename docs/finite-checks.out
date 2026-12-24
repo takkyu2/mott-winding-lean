@@ -1,0 +1,5 @@
+Exact finite-volume winding, Duhamel, and switch-energy checks
+Duhamel 2-hop round trip (orders B^2..B^6): 1/2 -1/6 1/24 -1/120 1/720
+L=3 order-(B*r)^3: I_3 = W_2 = 19683/406 J_3 = 0
+L=3 6-hop neutral witness: W = 0 within = 2 between = -2
+4-wire switch identity: section_avg = 1 partner_rhs = 1 2*self = 2

@@ -1,0 +1,35 @@
+name = "mott_winding"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Solution"]
+weakLeanArgs = ["-j1"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Mott"
+
+[[lean_lib]]
+name = "BaseSolution"
+
+[[lean_lib]]
+name = "Winding"
+
+[[lean_lib]]
+name = "Specification"
+
+[[lean_lib]]
+name = "PublicSpec"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

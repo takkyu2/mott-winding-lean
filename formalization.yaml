@@ -1,0 +1,457 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Macroscopic Cycle Winding and Exponential Counterflow Cancellation in the Three-Dimensional Bose–Hubbard Mott Insulator",
+    "description": "We study the standard single-component, single-orbital three-dimensional nearest-neighbor Bose–Hubbard model H = -t ∑_{⟨x,y⟩} (b†_x b_y + b†_y b_x) + (U/2) ∑_x n_x(n_x - 1) (U > 0) on periodic cubic tori Λ_L = (ℤ/Lℤ)³ in the canonical ensemble at unit filling (N = V = L³, no occupation cutoff, and no external bath). Under the canonical labeled path-integral Gibbs measure—constructed directly with real ordered hop timestamps as well as via Duhamel pure-hop paths and waiting-letter words—the total torus winding W_i = ∑_C W_{C,i} decomposes the Pollock–Ceperley equilibrium superfluid stiffness into intra-cycle (self) and inter-cycle (cross) winding second moments: β L Υ_{i,L} = β F''_{i,L}(0) = E[W_i²] = I_L + J_L, where I_L = E[∑_C W_{C,i}²] and J_L = E[∑_{C≠D} W_{C,i} W_{D,i}]. Write G_L(x, y) = ⟨b†_x b_y⟩ for the one-body correlation function (with operator norm ‖G_L‖ on ℓ²(Λ_L)), P_{2,L} for the probability that two distinct uniformly sampled particle labels lie in the same cycle (for L ≥ 2), r = t/U for the hopping ratio, and s = 2βt²/U for the dimensionless superexchange time. In the unified flagship theorem joint_winding, we prove that there exist universal constants C > 0 and s₀ ≥ 2048 such that for every s ≥ s₀ there exist R, δ, b, p > 0 and an integer L₀ ≥ 3, depending only on s, such that simultaneously for all integers L ≥ L₀, all physical parameters U, t, β > 0 with 2βt²/U = s and t/U ≤ R, and all three axes i: (1) on the measurable event E_i (macroOpposed) that all three total windings vanish identically (W₁ = W₂ = W₃ = 0) while a single macroscopic permutation cycle C satisfies both |C| ≥ δ L³ and |W_{C,i}| ≥ b √L (automatically forcing an opposite-sign partner cycle), the probability satisfies a volume-independent lower bound Pr(E_i) ≥ p > 0; (2) restricting the first cycle index strictly to macroscopic cycles via S_{δ,i} = ∑_{|C| ≥ δ L³} W_{C,i}² and D_{δ,i} = ∑_{|C| ≥ δ L³} ∑_{D ≠ C} W_{C,i} W_{D,i}, with X_L := E[S_{δ,i}], Y_L := E[D_{δ,i}], and a = p b² > 0, yields a L ≤ ∫_{E_i} S_{δ,i} dμ ≤ X_L ≤ I_L and exact cancellation ∫_{E_i} D_{δ,i} dμ = -∫_{E_i} S_{δ,i} dμ; (3) total winding and equilibrium superfluid stiffness remain exponentially small (0 < I_L + J_L = β L Υ_{i,L} ≤ C exp(-L)), while both the full cancellation ratio (0 < 1 + J_L / I_L ≤ C exp(-L) / (a L)) and the macroscopic-first-index cancellation ratio (|1 + Y_L / X_L| ≤ exp(-L/2) / (a L), via the per-cycle absolute residual bound E[∑_C |W_{C,i}² + ∑_{D≠C} W_{C,i} W_{D,i}|] ≤ exp(-L/2)) vanish exponentially, with J_L / L ≤ -a/2, Y_L / L ≤ -a/2, and Pr(∃j, W_j ≠ 0) ≤ 3 C exp(-L); (4) the fixed-parameter Mott coexistence package (Coexist) holds at each (U, t, β) in the regime (positive liminf_{L→∞} P_{2,L}, ‖G_L‖ bounded in L with ‖G_L‖ / L³ → 0, and exponential decay of |G_L(x, y)| and Υ_{i,L} for all L ≥ 3, with coexistence constants depending on (U, s, t/U)); and (5) with 1 ≤ δ L³ / 2, for any prescribed subset P of distinct particle labels with |P| ≤ δ L³ / 2 and either orientation u ∈ {+1, -1}, the event F_u(P) that all three total windings vanish and all particles in P belong to a single cycle C with |C| ≥ δ L³ and u W_{C,i} ≥ b √L satisfies exact sign symmetry Pr(F_+(P)) = Pr(F_-(P)) ≥ (p/2)(δ/2)^{|P|} (yielding volume-uniform disjoint signed probabilities for every fixed k = |P| ≥ 1 in fixed_tags; an additional downstream corollary in scripts/Downstream.lean—outside comparator.json—verifies the corresponding conditional probabilities given purely that P lies in a common macroscopic cycle). All twenty-five comparison targets in MottWinding are proved from first principles in Lean 4.36.0 using only Lean's three standard axioms and are independently verified by both Lean's default kernel and con-ron.",
+    "authors": [
+      {
+        "name": "Kou Misaki",
+        "github": "takkyu2",
+        "orcid": "0009-0002-7439-7066"
+      }
+    ],
+    "responsible_maintainers": [
+      "Kou Misaki"
+    ],
+    "license": "Apache-2.0"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "sources": [
+    {
+      "title": "Macroscopic Cycle Winding and Exponential Counterflow Cancellation in the Three-Dimensional Bose–Hubbard Mott Insulator",
+      "authors": [
+        {
+          "name": "Kou Misaki",
+          "github": "takkyu2",
+          "orcid": "0009-0002-7439-7066"
+        }
+      ],
+      "type": "original-proof",
+      "relationship": "other",
+      "note": "Self-contained proof of macroscopic per-cycle winding, volume-independent same-cycle winding probability, prescribed-label signed winding bounds, and exponentially exact inter-cycle counterflow cancellation in the strong-coupling unit-filling three-dimensional Bose–Hubbard model. Building on the canonical routing-film and two-hop superexchange framework of mott-cycles-3d-lean, the proof constructs the continuous-time real-timestamp canonical Gibbs measure and proves full integer cycle-winding support and the cycle-character twist curvature identity; establishes continuous-time mesh limits for per-cycle squared windings and trigonometric detection observables weighted by arbitrary class functions; proves a switch-flipping forward Dirichlet energy identity and a fourth-moment split-resistance bound on conditioned fair-switch circuits; obtains r-uniform single-cycle macrobox dominance without Poisson–Dirichlet or split-merge uniqueness hypotheses via an arc-Gram kernel and hybrid insertions; propagates a marked cycle through 3D overlapping chart relays via sparse-anchor induction and defective-grid discrete Stokes resistance bounds; proves a temperature-uniform canonical projection and real-tilt r² recovery for a uniform exponential bound on I_L + J_L; bounds per-cycle absolute cancellation residuals via a real-hop exponential moment; lifts a dyadic bounded-response inequality from finite circuits to a volume-independent positive probability for a single macroscopic cycle to wind at scale √L under exact all-axis neutrality; and combines canonical relabeling symmetry, spatial reflection invariance, and iterative particle addition to derive signed probability lower bounds for arbitrary prescribed finite particle subsets under shared thresholds. The complete mathematical roadmap is documented in docs/Proof.md."
+    },
+    {
+      "title": "Atomic Theory of the λ Transition in Helium",
+      "authors": [
+        "R. P. Feynman"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRev.91.1291",
+      "location": "Physical Review 91, 1291–1301 (1953)",
+      "note": "Foundational path-integral permutation-cycle picture of bosonic quantum matter. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Path-integral computation of superfluid densities",
+      "authors": [
+        "E. L. Pollock",
+        "D. M. Ceperley"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.36.8343",
+      "location": "Physical Review B 36, 8343–8352 (1987)",
+      "note": "Foundational winding-number variance formula for equilibrium superfluid stiffness; in the ideal gas distinct cycles are uncorrelated so inter-cycle cross terms vanish. Here the full decomposition E[W_i²] = I_L + J_L = β L Υ_{i,L} is proved from first principles in MottWinding.timed_law and MottWinding.finite."
+    },
+    {
+      "title": "Percolation transition in the Bose gas",
+      "authors": [
+        "András Sütő"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1088/0305-4470/26/18/031",
+      "location": "Journal of Physics A: Mathematical and General 26, 4689–4710 (1993)",
+      "note": "Background proof linking macroscopic permutation cycles to Bose–Einstein condensation in the ideal Bose gas. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Path integrals in the theory of condensed helium",
+      "authors": [
+        "D. M. Ceperley"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/RevModPhys.67.279",
+      "location": "Reviews of Modern Physics 67, 279–355 (1995)",
+      "note": "Background review of path-integral permutation cycles, winding numbers, and superfluid response in interacting bosonic systems. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Transition Temperature of the Homogeneous, Weakly Interacting Bose Gas",
+      "authors": [
+        "Markus Holzmann",
+        "Werner Krauth"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.83.2687",
+      "location": "Physical Review Letters 83, 2687–2690 (1999)",
+      "note": "Background contrast for the ideal Bose gas, where total winding is a sum of statistically uncorrelated cycle windings. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Percolation transition in the Bose gas: II",
+      "authors": [
+        "András Sütő"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1088/0305-4470/35/33/303",
+      "location": "Journal of Physics A: Mathematical and General 35, 6995–7002 (2002)",
+      "note": "Background refinement establishing equivalence of infinite permutation cycles and condensation in the ideal Bose gas. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Counterflow Superfluidity of Two-Species Ultracold Atoms in a Commensurate Optical Lattice",
+      "authors": [
+        "A. B. Kuklov",
+        "B. V. Svistunov"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.90.100401",
+      "location": "Physical Review Letters 90, 100401 (2003)",
+      "note": "Physical context linking superexchange-driven neutral counterflow in commensurate optical-lattice Mott insulators to vanishing net charge transport alongside nontrivial internal exchange winding. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Ring Exchanges and the Supersolid Phase of ⁴He",
+      "authors": [
+        "D. M. Ceperley",
+        "B. Bernu"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.93.155303",
+      "location": "Physical Review Letters 93, 155303 (2004)",
+      "note": "Physical discussion of local ring exchanges carrying zero net winding in solid ⁴He. Here individual macroscopic cycles in the three-dimensional Bose–Hubbard Mott regime are proved to wind at scale √L with volume-independent positive probability while canceling across distinct cycles. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Relation between Feynman Cycles and Off-Diagonal Long-Range Order",
+      "authors": [
+        "Daniel Ueltschi"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.97.170601",
+      "location": "Physical Review Letters 97, 170601 (2006)",
+      "note": "Heuristic crystal discussion motivating the separation of macroscopic Feynman permutation cycles from off-diagonal long-range order. No theorem from this paper is assumed."
+    },
+    {
+      "title": "A numerical study of the 3D random interchange and random loop models",
+      "authors": [
+        "Alessandro Barp",
+        "Edoardo Gabriele Barp",
+        "François-Xavier Briol",
+        "Daniel Ueltschi"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1088/1751-8113/48/34/345002",
+      "location": "Journal of Physics A: Mathematical and Theoretical 48, 345002 (2015)",
+      "note": "Background numerical context on three-dimensional random interchange cycle statistics. No numerical value or theorem from this paper is assumed."
+    },
+    {
+      "title": "Infinite cycles in the interchange process in five dimensions",
+      "authors": [
+        "Dor Elboim",
+        "Allan Sly"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://arxiv.org/abs/2211.17023v3",
+      "location": "arXiv:2211.17023v3",
+      "note": "Background context on infinite cycles in the high-dimensional random interchange process. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Absence of infinite and macroscopic cycles in random interchange on the square lattice",
+      "authors": [
+        "Kou Misaki"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://hexagonmath.org/2612.06176v2",
+      "location": "Hexagon 2612.06176v2 (2026)",
+      "note": "Contrasting two-dimensional background result showing the absence of infinite and macroscopic cycles in fixed-time unweighted random interchange on the square lattice and square tori. No theorem from this paper is assumed."
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/takkyu2/mott-cycles-3d-lean/tree/82a6dc751da1b069ceb72b3b45ade49bfd58ea05",
+      "relationship": "adapts",
+      "note": "Upstream Apache-2.0 companion formalization (Zenodo Concept DOI https://doi.org/10.5281/zenodo.25577104) establishing macroscopic permutation cycles without condensation or superfluidity in the three-dimensional unit-filling Bose–Hubbard model. The 373 modules in Mott/ and BaseSolution.lean (upstream Solution.lean) are adapted from that library with localized row-boundary shadow and deletion-budget generalizations in five Mott/ modules (Brief.lean, ChooseCuts.lean, CutScale.lean, PlotLimit.lean, Sizing.lean) that leave all upstream model definitions and theorems intact; the 655 modules in Winding/, PublicSpec.lean, Specification.lean, and Solution.lean are original to this repository. The verification scripts (scripts/Interface.lean, scripts/check.py, scripts/verify.sh, scripts/compare.sh) are also adapted from that repository."
+    },
+    {
+      "id": "https://github.com/takkyu2/interchange-3d4d-lean/tree/5d1555d90b27f211e54e1e42fbe9199107dd509f",
+      "relationship": "other",
+      "note": "Companion Apache-2.0 formalization establishing infinite and macroscopic cycles for unweighted random interchange in dimensions three and four; cited only for comparison with the physical canonical Bose–Hubbard model proved here. No code or proof is shared."
+    }
+  ],
+  "classification": {
+    "arxiv": [
+      "math-ph",
+      "cond-mat.quant-gas"
+    ],
+    "msc2020": [
+      "82B10",
+      "82B20",
+      "82B41"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "tool_setup": "OpenAI Codex with Lean 4.36.0 and Mathlib v4.36.0. The agent designed and implemented the formal proofs, verification scripts, and documentation.",
+        "prompting_notes": "The author supplied the microscopic three-dimensional Bose–Hubbard model, per-cycle winding, macroscopic same-cycle probability, prescribed-label signed winding, and counterflow cancellation targets, analytical proof ingredients, and verification constraints (zero sorryAx in proofs, standard three axioms only, and dual-kernel comparison via Lean and con-ron)."
+      }
+    ]
+  },
+  "status": {
+    "scope": "All twenty-five comparison targets listed in comparator.json (in Solution.lean) and their complete 1,032-module proof dependency closure are proved, with no proof module importing Challenge.lean. Each of the twenty-five independent theorem declarations in Challenge.lean contains one intentional sorry placeholder; these twenty-five placeholders are excluded from the proof sorry counts.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "MottWinding.timed_law",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.timed_wq",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.timed_cancellation",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.giant_cancellation",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.path_law",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.ordered_wq",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.model",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.finite",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.wq",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.uniform",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.w3",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.fixed_parameters",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.exact_event",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.integrals",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.uniform_integrals",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.ordered_time",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.physical_limits",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.full_support",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.macro_moment",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.macro_pair",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.macro_winding",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.macro_cancellation",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.tagged_winding",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.fixed_tags",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "MottWinding.joint_winding",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      }
+    ]
+  },
+  "fidelity": {
+    "divergences": "The six finite-volume laws (timed_law, path_law, model, finite, integrals, ordered_time) hold for all positive integers L ≥ 1, U > 0, t ≥ 0, and β > 0, with six distinct oriented nearest-neighbor edge labels per site; the simple-graph nearest-neighbor characterization holds for all L ≥ 3. At L = 1 (V = 1), pair σ evaluates to 0 by Lean's 0 / 0 = 0 convention, while all theorems bounding P_{2,L} apply only to L ≥ 3 (where V(V - 1) > 0). The fourteen physical thermodynamic and full-support theorems require U, t, β > 0 (with s = 2βt²/U and r = t/U), and the five dimensionless theorems (wq, uniform, w3, exact_event, uniform_integrals) are parameterized by 0 < r ≤ R and B = s / (2 r²); all thermodynamic lower bounds hold along all integers L ≥ L₀ ≥ 3. No local occupation cutoff or external bath is imposed. The uniform thresholds C, c, s₀, R(s), δ(s), b(s), p(s), a(s), d(s), K(s), and L₀(s) are existential rather than numerically optimized, and the Mott coexistence constants inside Coexist U s (t/U) depend on the fixed physical parameters (U, s, t/U). In physical_limits, liminf (I_L / L) > 0 and limsup (J_L / L) < 0 are stated in the extended reals EReal without asserting a finite upper bound on I_L / L or existence of lim_{L→∞} (I_L / L); both the full cancellation limit J_L / I_L → -1 (proved directly as Tendsto and via 0 < 1 + J_L / I_L ≤ C exp(-L) / (a L)) and the macroscopic-first-index cancellation bound |1 + Y_L / X_L| ≤ exp(-L/2) / (a L) (implying Y_L / X_L → -1) hold unconditionally without any finite-limit hypothesis. In macro_winding, macro_cancellation, tagged_winding, fixed_tags, and joint_winding, the coordinate axis i is fixed before selecting the macroscopic winding cycle C; no assertion is made that C is the unique longest cycle, that the same cycle winds along all three axes simultaneously, or that the opposite-sign partner cycle is itself macroscopic. In tagged_winding and fixed_tags, the initial site configuration is integrated over the canonical Gibbs measure rather than conditioned on fixed particle positions; the conditional-probability corollary on pure macroscopic-cycle membership is verified separately in scripts/Downstream.lean and is not listed in comparator.json. No Poisson–Dirichlet limit law, zero-temperature spectral gap, positive-temperature compressibility, or optical Drude weight is proved here."
+  },
+  "review": {
+    "status": "self-assessed",
+    "notes": "Verified locally on macOS via scripts/verify.sh (a single clean build of Challenge plus Solution and its 1,031 imported modules—1,033 modules total—with full declaration, axiom, 25-theorem independent restatement, downstream physical-unit and conditional-probability, exact finite-volume arithmetic, and interface audits), scripts/compare.sh (Lake Comparator with both Lean's default kernel and con-ron --jobs=2 --verified), and PalomarSubmission static validation. These checks constitute a local self-assessment and do not constitute independent peer review. See docs/Verification.md for the protocol and measured records."
+  },
+  "alignment": {
+    "targets": [
+      "MottWinding.timed_law",
+      "MottWinding.timed_wq",
+      "MottWinding.timed_cancellation",
+      "MottWinding.giant_cancellation",
+      "MottWinding.path_law",
+      "MottWinding.ordered_wq",
+      "MottWinding.model",
+      "MottWinding.finite",
+      "MottWinding.wq",
+      "MottWinding.uniform",
+      "MottWinding.w3",
+      "MottWinding.fixed_parameters",
+      "MottWinding.exact_event",
+      "MottWinding.integrals",
+      "MottWinding.uniform_integrals",
+      "MottWinding.ordered_time",
+      "MottWinding.physical_limits",
+      "MottWinding.full_support",
+      "MottWinding.macro_moment",
+      "MottWinding.macro_pair",
+      "MottWinding.macro_winding",
+      "MottWinding.macro_cancellation",
+      "MottWinding.tagged_winding",
+      "MottWinding.fixed_tags",
+      "MottWinding.joint_winding"
+    ]
+  }
+}

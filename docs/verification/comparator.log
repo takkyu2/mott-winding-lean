@@ -1,0 +1,62 @@
+Started 2026-12-24T18:37:46.417115Z
+Local external checker: con-ron --jobs=2 --verified
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [5644/5646] Replayed Challenge
+warning: Challenge.lean:761:8: declaration uses `sorry`
+warning: Challenge.lean:764:8: declaration uses `sorry`
+warning: Challenge.lean:767:8: declaration uses `sorry`
+warning: Challenge.lean:770:8: declaration uses `sorry`
+warning: Challenge.lean:773:8: declaration uses `sorry`
+warning: Challenge.lean:776:8: declaration uses `sorry`
+warning: Challenge.lean:779:8: declaration uses `sorry`
+warning: Challenge.lean:782:8: declaration uses `sorry`
+warning: Challenge.lean:785:8: declaration uses `sorry`
+warning: Challenge.lean:788:8: declaration uses `sorry`
+warning: Challenge.lean:791:8: declaration uses `sorry`
+warning: Challenge.lean:794:8: declaration uses `sorry`
+warning: Challenge.lean:797:8: declaration uses `sorry`
+warning: Challenge.lean:800:8: declaration uses `sorry`
+warning: Challenge.lean:803:8: declaration uses `sorry`
+warning: Challenge.lean:806:8: declaration uses `sorry`
+warning: Challenge.lean:809:8: declaration uses `sorry`
+warning: Challenge.lean:812:8: declaration uses `sorry`
+warning: Challenge.lean:815:8: declaration uses `sorry`
+warning: Challenge.lean:818:8: declaration uses `sorry`
+warning: Challenge.lean:821:8: declaration uses `sorry`
+warning: Challenge.lean:824:8: declaration uses `sorry`
+warning: Challenge.lean:827:8: declaration uses `sorry`
+warning: Challenge.lean:830:8: declaration uses `sorry`
+warning: Challenge.lean:833:8: declaration uses `sorry`
+Build completed successfully (5646 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MottWinding.timed_law, MottWinding.timed_wq, MottWinding.timed_cancellation, MottWinding.giant_cancellation, MottWinding.path_law, MottWinding.ordered_wq, MottWinding.model, MottWinding.finite, MottWinding.wq, MottWinding.uniform, MottWinding.w3, MottWinding.fixed_parameters, MottWinding.exact_event, MottWinding.integrals, MottWinding.uniform_integrals, MottWinding.ordered_time, MottWinding.physical_limits, MottWinding.full_support, MottWinding.macro_moment, MottWinding.macro_pair, MottWinding.macro_winding, MottWinding.macro_cancellation, MottWinding.tagged_winding, MottWinding.fixed_tags, MottWinding.joint_winding, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (7748 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MottWinding.timed_law, MottWinding.timed_wq, MottWinding.timed_cancellation, MottWinding.giant_cancellation, MottWinding.path_law, MottWinding.ordered_wq, MottWinding.model, MottWinding.finite, MottWinding.wq, MottWinding.uniform, MottWinding.w3, MottWinding.fixed_parameters, MottWinding.exact_event, MottWinding.integrals, MottWinding.uniform_integrals, MottWinding.ordered_time, MottWinding.physical_limits, MottWinding.full_support, MottWinding.macro_moment, MottWinding.macro_pair, MottWinding.macro_winding, MottWinding.macro_cancellation, MottWinding.tagged_winding, MottWinding.fixed_tags, MottWinding.joint_winding, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 56016 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+      560.05 real       264.64 user        66.32 sys
+          1826357248  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             4301477  page reclaims
+             1082017  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   3  signals received
+              160810  voluntary context switches
+             3838347  involuntary context switches
+            98613564  instructions retired
+            66709857  cycles elapsed
+             2408904  peak memory footprint
+Ended 2026-12-24T18:47:06.485968Z (elapsed 560.07s, exit 0)

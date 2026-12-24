@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MottWinding.timed_law",
+    "MottWinding.timed_wq",
+    "MottWinding.timed_cancellation",
+    "MottWinding.giant_cancellation",
+    "MottWinding.path_law",
+    "MottWinding.ordered_wq",
+    "MottWinding.model",
+    "MottWinding.finite",
+    "MottWinding.wq",
+    "MottWinding.uniform",
+    "MottWinding.w3",
+    "MottWinding.fixed_parameters",
+    "MottWinding.exact_event",
+    "MottWinding.integrals",
+    "MottWinding.uniform_integrals",
+    "MottWinding.ordered_time",
+    "MottWinding.physical_limits",
+    "MottWinding.full_support",
+    "MottWinding.macro_moment",
+    "MottWinding.macro_pair",
+    "MottWinding.macro_winding",
+    "MottWinding.macro_cancellation",
+    "MottWinding.tagged_winding",
+    "MottWinding.fixed_tags",
+    "MottWinding.joint_winding"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
