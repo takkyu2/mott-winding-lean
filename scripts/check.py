@@ -132,13 +132,16 @@ def metadata():
         "Unexpected project metadata",
     )
     require(meta["repository"] == {"role": "substantive-development"}, "Unexpected repository role")
-    proof, *references = meta["sources"]
+    adapted, *references = meta["sources"]
     require(
-        proof["title"] == project["name"]
-        and proof["authors"] == [PERSON]
-        and proof["type"] == "original-proof"
-        and proof["relationship"] == "other"
-        and proof.get("note"),
+        adapted["title"] == "Macroscopic Permutation Cycles Without Superfluidity in the Three-Dimensional Bose–Hubbard Model"
+        and adapted["authors"] == [PERSON]
+        and adapted["type"] == "paper"
+        and adapted["relationship"] == "adapts"
+        and adapted.get("id") == "https://hexagonmath.org/2612.06688v1"
+        and adapted.get("location") == "Hexagon 2612.06688v1 (2026)"
+        and adapted.get("note")
+        and all(src.get("type") != "original-proof" for src in meta["sources"]),
         "Unexpected proof provenance",
     )
     require(

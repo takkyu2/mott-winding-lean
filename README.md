@@ -13,7 +13,8 @@ H_{\mathrm{phys}}
 \qquad U > 0.
 $$
 
-In the companion formalization
+In the companion paper
+([Hexagon 2612.06688v1](https://hexagonmath.org/2612.06688v1)) and formalization
 [`mott-cycles-3d-lean`](https://github.com/takkyu2/mott-cycles-3d-lean)
 (Zenodo: [10.5281/zenodo.25577104](https://doi.org/10.5281/zenodo.25577104)),
 macroscopic real-particle permutation cycles were proved to coexist with

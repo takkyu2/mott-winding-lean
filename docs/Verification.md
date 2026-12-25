@@ -20,12 +20,14 @@ byte counts (`1,058` files, `4,020,570` bytes) and `Inputs SHA256`
 both the start and the end of that build. Immediately prior to executing
 `scripts/compare.sh`, the hardcoded 25-theorem pre-check list inside
 `scripts/compare.sh` was synchronized with [`comparator.json`](../comparator.json)
-(and minor metadata and title refinements were subsequently applied to
-[`formalization.yaml`](../formalization.yaml) and [`CITATION.cff`](../CITATION.cff)), updating `Inputs SHA256` to
-`b0584658cbd590c8d3f2a397e64fdaeb16b0cca524cabe313d73e63930563391` while leaving
+(followed by title, citation, and `source-based` provenance refinements in
+[`formalization.yaml`](../formalization.yaml), [`CITATION.cff`](../CITATION.cff),
+and [`scripts/check.py`](../scripts/check.py) adapting the companion coexistence
+result), updating `Inputs SHA256` to
+`4363901bda66d2a4c9adbe8e86c3ec3ae077eeb8fcba6598f9d972f53c7ec164` while leaving
 all 1,036 Lean source files (`Lean SHA256`:
 `e8d3059f741c5b5cd8d9d2e47985a59dc178d5119093702f86c7df1ba335c8cf`) and
-`scripts/verify.sh` / `scripts/check.py` byte-for-byte unchanged, as confirmed
+`scripts/verify.sh` byte-for-byte unchanged, as confirmed
 by `python3 -B scripts/check.py --manifest` and the `PalomarSubmission`
 (`da3848c7ad9afbcc0b500209447885d2578bd38a`) static suite.
 
@@ -179,7 +181,7 @@ declarations, including 10,934 project-local declarations):
 | `LICENSE` SHA-256 | `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30` (verbatim Apache-2.0) |
 | `con-ron` binary SHA-256 | `7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3` |
 | `Lean SHA256` (1,036 Lean files) | `e8d3059f741c5b5cd8d9d2e47985a59dc178d5119093702f86c7df1ba335c8cf` |
-| `Inputs SHA256` (1,049 verification inputs) | `b0584658cbd590c8d3f2a397e64fdaeb16b0cca524cabe313d73e63930563391` |
+| `Inputs SHA256` (1,049 verification inputs) | `4363901bda66d2a4c9adbe8e86c3ec3ae077eeb8fcba6598f9d972f53c7ec164` |
 | Lean source inventory | 1,036 files, every file starting with `module`, longest file `Challenge.lean` at 835 physical lines |
 | `Challenge.lean` | 835 physical lines, 50,414 bytes; 35 pinned `Mathlib.*` submodule imports |
 
@@ -197,7 +199,7 @@ To verify the recorded input fingerprints offline without rebuilding:
 python3 -B scripts/check.py --manifest
 ```
 
-On GitHub Actions (once the repository is public),
+On GitHub Actions,
 [`.github/workflows/palomar-preflight.yml`](../.github/workflows/palomar-preflight.yml)
 invokes the official `PalomarRegistry/PalomarSubmission` workflow pinned at
 `da3848c7ad9afbcc0b500209447885d2578bd38a` on `palomar-standard-v1`.
